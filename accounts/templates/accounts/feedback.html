@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div style="background-color: #0a0a0a; color: white; padding: 40px; min-height: 100vh;">
+    <div class="container" style="max-width: 600px; border: 1px solid #333; padding: 30px; border-radius: 10px; background: #111;">
+        <h2 style="color: #00ffcc; margin-bottom: 20px;">Lab 14</h2>
+        
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="mb-3">
+                <label class="form-label">Атыңыз:</label>
+                <input type="text" name="name" class="form-control" style="background: #222; color: white; border: 1px solid #444;">
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Пікір (XSS сынау үшін):</label>
+                <textarea name="message" class="form-control" rows="4" style="background: #222; color: white; border: 1px solid #444;"></textarea>
+            </div>
+            
+            <button type="submit" class="btn btn-info" style="background-color: #00ffcc; color: black; border: none;">Жіберу</button>
+        </form>
+
+        {% if name %}
+        <hr style="border-color: #333; margin-top: 30px;">
+        <h4 style="color: #00ffcc;">Нәтиже:</h4>
+        <p><strong>Жіберуші:</strong> {{ name }}</p>
+        <p><strong>Хабарлама:</strong> {{ message }}</p>
+        <div class="alert alert-dark" style="font-size: 0.8rem;">
+            *Егер жоғарыда скрипт орындалмай, мәтін болып көрінсе - XSS қорғанысы жұмыс істеп тұр!
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
